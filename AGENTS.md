@@ -1,37 +1,37 @@
 # AGENTS.md
 
-## What this repo is
+## Qu'est-ce que ce dépôt
 
-A single Keycloak login theme (French/BJCollab branded, "v2") covering the login, registration and related flows.
+Un unique thème de connexion Keycloak (thème français/BJCollab, « v2 ») couvrant les flux de connexion, d'inscription et connexes.
 
-- Theme folder: `login/` at the repo root (Keycloak loads it under the folder name, i.e. `login`; `parent=base`).
-- Theme config: `login/theme.properties` (`parent=base`, `import=common/keycloak`, PatternFly v5 `kc*` class overrides, `darkMode=true`).
+- Dossier du thème : `login/` à la racine du dépôt (Keycloak le charge sous le nom du dossier, soit `login` ; `parent=base`).
+- Configuration du thème : `login/theme.properties` (`parent=base`, `import=common/keycloak`, overrides de classes PatternFly v5, `darkMode=true`).
 
-## Layout
+## Structure
 
-- `login/*.ftl` – FreeMarker templates. Flow templates (`login.ftl`, `register.ftl`, `login-password.ftl`, …) render through the `registrationLayout` macro in `template.ftl`, driven by `section` blocks (`header`, `form`, `socialProviders`, `info`).
-- Shared partials: `field.ftl` (input/password/checkbox/clipboard macros), `buttons.ftl`, `social-providers.ftl`, `divider.ftl`, `footer.ftl`, `qr-code.ftl`, plus per-flow `*commons.ftl` / `*validation.ftl` files.
-- `login/messages/messages_en.properties` – contains only the theme metadata key (`theme.keycloak.v2.login.description=…`). User-facing `msg(...)` keys are inherited from the Keycloak `base` theme, not defined here.
-- `login/resources/css/styles.css` – custom CSS layered on PatternFly v5 (`var(--pf-v5-…)`, `--keycloak-*` custom properties).
-- `login/resources/js/` – `password-policy.js` (`validatePassword(password, activePolicies)`), `userProfile.js` (MutationObserver-based dynamic field handling).
-- `login/resources/img/` – logos, backgrounds, social provider icons (incl. dark-mode `-light` variants).
+- `login/*.ftl` – Templates FreeMarker. Les templates de flux (`login.ftl`, `register.ftl`, `login-password.ftl`, …) passent par la macro `registrationLayout` définie dans `template.ftl`, pilotée par des blocs `section` (`header`, `form`, `socialProviders`, `info`).
+- Partiels partagés : `field.ftl` (macros input/password/checkbox/clipboard), `buttons.ftl`, `social-providers.ftl`, `divider.ftl`, `footer.ftl`, `qr-code.ftl`, plus les fichiers `*commons.ftl` / `*validation.ftl` par flux.
+- `login/messages/messages_en.properties` – ne contient que la clé de métadonnées du thème (`theme.keycloak.v2.login.description=…`). Les clés `msg(...)` côté utilisateur sont héritées du thème `base` de Keycloak, pas définies ici.
+- `login/resources/css/styles.css` – CSS personnalisé posé sur PatternFly v5 (`var(--pf-v5-…)`, propriétés personnalisées `--keycloak-*`).
+- `login/resources/js/` – `password-policy.js` (`validatePassword(password, activePolicies)`), `userProfile.js` (gestion dynamique des champs via MutationObserver).
+- `login/resources/img/` – logos, arrière-plans, icônes des fournisseurs sociaux (dont variantes `-light` pour le mode sombre).
 
-## Gotchas
+## Points d'attention
 
-- No build/lint/test tooling, no CI, no package.json, no scripts. Nothing to run or verify locally; validation happens via a running Keycloak instance with this theme installed.
-- Templates are FreeMarker, rendered at runtime by Keycloak — no compile step or local dev server.
-- Styling: all classes come from PatternFly v5 (`pf-v5-*`); per-component overrides are declared as `kc*` keys in `theme.properties` and custom CSS in `styles.css`. Prefer these over hardcoding class names in templates.
-- Dark mode is automatic (`darkMode=true`, class from `kcDarkModeClass=pf-v5-theme-dark`) via an inline module script in `template.ftl` reacting to `prefers-color-scheme`. Social icons switch via `<picture>` sources.
-- Login/register forms post to Keycloak actions (`${url.loginAction}`, `${url.registrationAction}`) with `novalidate`; submit wiring relies on Keycloak JS (`onsubmit="login.disabled = true; return true;"`).
-- Client-side password policy: `password-validation.ftl` builds the active policy list from realm `passwordPolicies` and calls `validatePassword` from `password-policy.js`; error templates are `#errorTemplate` / `#errorItemTemplate`.
-- JS modules referenced by templates but not present in this repo: `js/authChecker.js` (`startSessionPolling`, `checkAuthSession`), `js/passwordVisibility.js`, `js/passkeysConditionalAuth.js`.
+- Aucun outil de build/lint/test, pas de CI, pas de package.json, pas de scripts. Rien à exécuter ni à vérifier localement ; validation via une instance Keycloak en cours d'exécution avec ce thème installé.
+- Les templates sont FreeMarker, rendus à l'exécution par Keycloak – pas de build ni serveur de dev local.
+- Style : toutes les classes viennent de PatternFly v5 (`pf-v5-*`) ; les overrides par composant sont déclarés via les clés `kc*` dans `theme.properties`, et le CSS personnalisé dans `styles.css`. Privilégier ces mécanismes plutôt que d'injecter des noms de classes en dur dans les templates.
+- Le mode sombre est automatique (`darkMode=true`, classe via `kcDarkModeClass=pf-v5-theme-dark`) via un script inline dans `template.ftl` qui réagit à `prefers-color-scheme`. Les icônes sociales basculent via les sources `<picture>`.
+- Les formulaires de connexion/inscription postent vers les actions Keycloak (`${url.loginAction}`, `${url.registrationAction}`) avec `novalidate` ; le wiring du submit repose sur le JS de Keycloak (`onsubmit="login.disabled = true; return true;"`).
+- Politique de mot de passe côté client : `password-validation.ftl` construit la liste des politiques actives à partir des `passwordPolicies` du realm et appelle `validatePassword` depuis `password-policy.js` ; les templates d'erreur sont `#errorTemplate` / `#errorItemTemplate`.
+- Modules JS référencés par les templates mais absents de ce dépôt : `js/authChecker.js` (`startSessionPolling`, `checkAuthSession`), `js/passwordVisibility.js`, `js/passkeysConditionalAuth.js`.
 
 ## Conventions
 
-- Upstream Keycloak overrides are marked with `<!-- template: <keycloak-template>.ftl -->` comments.
-- Reuse existing `msg("...")` keys from the Keycloak `base` theme before introducing new message keys.
-- Dynamic user-profile fields are driven by `data-*` annotations emitted in `user-profile-commons.ftl`, handled by `userProfile.js`.
+- Les overrides du thème upstream sont marqués par des commentaires `<!-- template: <keycloak-template>.ftl -->`.
+- Réutiliser les clés `msg("...")` existantes du thème `base` de Keycloak avant d'introduire de nouvelles clés de messages.
+- Les champs dynamiques du profil utilisateur sont pilotés par des annotations `data-*` émises dans `user-profile-commons.ftl`, gérées par `userProfile.js`.
 
-## Notes for agents
+## Notes pour les agents
 
-- Prefer editing shared partials (`field.ftl`, `buttons.ftl`, …) over duplicating markup in flow templates.
+- Privilégier la modification des partiels partagés (`field.ftl`, `buttons.ftl`, …) plutôt que la duplication de markup dans les templates de flux.
