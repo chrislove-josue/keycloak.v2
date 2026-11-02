@@ -11,7 +11,8 @@ Un unique thème de connexion Keycloak (thème français/BJCollab, « v2 ») cou
 
 - `login/*.ftl` – Templates FreeMarker. Les templates de flux (`login.ftl`, `register.ftl`, `login-password.ftl`, …) passent par la macro `registrationLayout` définie dans `template.ftl`, pilotée par des blocs `section` (`header`, `form`, `socialProviders`, `info`).
 - Partiels partagés : `field.ftl` (macros input/password/checkbox/clipboard), `buttons.ftl`, `social-providers.ftl`, `divider.ftl`, `footer.ftl`, `qr-code.ftl`, plus les fichiers `*commons.ftl` / `*validation.ftl` par flux.
-- `login/messages/messages_en.properties` – ne contient que la clé de métadonnées du thème (`theme.keycloak.v2.login.description=…`). Les clés `msg(...)` côté utilisateur sont héritées du thème `base` de Keycloak, pas définies ici.
+- `login/messages/messages_en.properties` – ne contient que la clé de métadonnées du thème (`theme.keycloak.v2.login.description=…`).
+- `login/messages/messages_fr.properties` – traductions françaises des messages utilisés par les templates (connexion, récupération, WebAuthn/passkeys, TOTP, OAuth, fournisseurs d'identité, etc.).
 - `login/resources/css/styles.css` – CSS personnalisé posé sur PatternFly v5 (`var(--pf-v5-…)`, propriétés personnalisées `--keycloak-*`).
 - `login/resources/js/` – `password-policy.js` (`validatePassword(password, activePolicies)`), `userProfile.js` (gestion dynamique des champs via MutationObserver).
 - `login/resources/img/` – logos, arrière-plans, icônes des fournisseurs sociaux (dont variantes `-light` pour le mode sombre).
