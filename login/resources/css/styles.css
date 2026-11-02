@@ -3,7 +3,7 @@
     --keycloak-bg-logo-url: url("../img/BJCollab.svg");
     --keycloak-logo-height: 63px;
     --keycloak-logo-width: 300px;
-    --keycloak-card-top-color: var(--pf-v5-global--palette--blue-400);
+    --keycloak-card-top-color: #2563eb;
 }
 
 .pf-v5-c-login__container {
@@ -183,4 +183,9 @@ hr {
 
 #kc-form-webauthn {
     gap: 0.875rem;
+}
+
+/* Personnalisation de la marque */
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--primary--BackgroundColor: #2563eb;
 }
